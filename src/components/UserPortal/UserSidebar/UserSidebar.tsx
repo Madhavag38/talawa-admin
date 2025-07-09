@@ -37,6 +37,7 @@ import styles from '../../../style/app-fixed.module.css';
 import ProfileCard from 'components/ProfileCard/ProfileCard';
 import SignOut from 'components/SignOut/SignOut';
 import { FaBars } from 'react-icons/fa';
+import useLocalStorage from 'utils/useLocalstorage';
 
 export interface IUserSidebarProps {
   hideDrawer: boolean;
@@ -50,6 +51,8 @@ const userSidebar = ({
   // Translation hook for internationalization
   const { t } = useTranslation('translation', { keyPrefix: 'userSidebarOrg' });
   const { t: tCommon } = useTranslation('common');
+
+  const { setItem } = useLocalStorage();
 
   const handleLinkClick = (): void => {
     if (window.innerWidth <= 820) {
@@ -70,12 +73,16 @@ const userSidebar = ({
           className={`d-flex align-items-center`}
           data-testid="toggleBtn"
           onClick={() => {
-            setHideDrawer(!hideDrawer);
+            const newState = !hideDrawer;
+            setItem('sidebar', newState.toString());
+            setHideDrawer(newState);
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              setHideDrawer(!hideDrawer);
+              const newState = !hideDrawer;
+              setItem('sidebar', newState.toString());
+              setHideDrawer(newState);
             }
           }}
           role="button"

@@ -46,6 +46,7 @@ import styles from 'style/app-fixed.module.css';
 import UserSidebarOrg from 'components/UserPortal/UserSidebarOrg/UserSidebarOrg';
 import type { InterfaceMapType } from 'utils/interfaces';
 import { useTranslation } from 'react-i18next';
+import useLocalStorage from 'utils/useLocalstorage';
 
 const map: InterfaceMapType = {
   organization: 'home',
@@ -77,12 +78,17 @@ const UserScreen = (): React.JSX.Element => {
   const titleKey: string | undefined = map[location.pathname.split('/')[2]];
   const { t } = useTranslation('translation', { keyPrefix: titleKey });
 
+  const { getItem, setItem } = useLocalStorage();
+
   const userRoutes: { targets: TargetsType[] } = useSelector(
     (state: RootState) => state.userRoutes,
   );
 
   const { targets } = userRoutes;
-  const [hideDrawer, setHideDrawer] = useState<boolean>(false);
+  const [hideDrawer, setHideDrawer] = useState<boolean>(() => {
+    const stored = getItem('sidebar');
+    return stored === 'true';
+  });
 
   /**
    * Retrieves the organization ID from the URL parameters.
@@ -106,8 +112,6 @@ const UserScreen = (): React.JSX.Element => {
   const handleResize = (): void => {
     if (window.innerWidth <= 820) {
       setHideDrawer(true);
-    } else {
-      setHideDrawer(false);
     }
   };
 
@@ -119,6 +123,11 @@ const UserScreen = (): React.JSX.Element => {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
+
+  // Sync hideDrawer state changes to localStorage using the hook
+  useEffect(() => {
+    setItem('sidebar', hideDrawer.toString());
+  }, [hideDrawer, setItem]);
 
   return (
     <>

@@ -48,9 +48,6 @@ import { Dropdown, Form, InputGroup } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import useLocalStorage from 'utils/useLocalstorage';
 import styles from '../../../style/app-fixed.module.css';
-
-const { getItem } = useLocalStorage();
-
 function useDebounce<T>(fn: (val: T) => void, delay: number) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -165,7 +162,12 @@ export default function organizations(): React.JSX.Element {
     keyPrefix: 'userOrganizations',
   });
 
-  const [hideDrawer, setHideDrawer] = useState<boolean>(false);
+  // Use the useLocalStorage hook properly
+  const { getItem, setItem } = useLocalStorage();
+  const [hideDrawer, setHideDrawer] = useState<boolean>(() => {
+    const stored = getItem('sidebar');
+    return stored === 'true';
+  });
 
   /**
    * Handles window resize events to toggle drawer visibility.
@@ -173,8 +175,6 @@ export default function organizations(): React.JSX.Element {
   const handleResize = (): void => {
     if (window.innerWidth <= 820) {
       setHideDrawer(true);
-    } else {
-      setHideDrawer(false);
     }
   };
 
@@ -183,6 +183,11 @@ export default function organizations(): React.JSX.Element {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  // Sync hideDrawer state changes to localStorage using the hook
+  useEffect(() => {
+    setItem('sidebar', hideDrawer.toString());
+  }, [hideDrawer, setItem]);
 
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
