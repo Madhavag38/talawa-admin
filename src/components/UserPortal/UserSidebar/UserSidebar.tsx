@@ -85,6 +85,7 @@ const userSidebar = ({
               ? 'var(--sidebar-option-text-active)'
               : 'var(--sidebar-option-text-inactive)',
           }}
+          data-cy={`userSidebar-${item.label}`}
         >
           <div className={styles.iconWrapper}>
             {item.icon ? (
@@ -145,6 +146,7 @@ const userSidebar = ({
                       : 'var(--sidebar-option-text-inactive)',
                   }}
                   data-testid="orgsBtn"
+                  data-cy="userSidebar-Organizations"
                 >
                   <div className={styles.iconWrapper}>
                     <OrganizationsIcon
@@ -173,6 +175,7 @@ const userSidebar = ({
                       : 'var(--sidebar-option-text-inactive)',
                   }}
                   data-testid="settingsBtn"
+                  data-cy="userSidebar-Settings"
                 >
                   <div className={styles.iconWrapper}>
                     <SettingsIcon

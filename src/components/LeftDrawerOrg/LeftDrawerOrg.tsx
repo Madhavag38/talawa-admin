@@ -264,7 +264,11 @@ const leftDrawerOrg = ({
       <h5 className={`${styles.titleHeader} text-secondary`}>
         {tCommon('menu')}
       </h5>
-      <div className={styles.optionList} data-cy="leftDrawerOptionList">
+      <div
+        className={styles.optionList}
+        data-cy="leftDrawerOptionList"
+        data-testid="leftDrawerOptionList"
+      >
         {targets.map(({ name, url }, index) =>
           url ? (
             <NavLink to={url} key={name} onClick={handleLinkClick}>
@@ -276,6 +280,7 @@ const leftDrawerOrg = ({
                       : styles.leftDrawerInactiveButton
                   }
                   data-cy={`leftDrawerButton-${name}`}
+                  data-testid={`leftDrawerButton-${name}`}
                 >
                   <div className={styles.iconWrapper}>
                     <IconComponent
